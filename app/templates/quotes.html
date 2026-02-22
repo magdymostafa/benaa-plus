@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-10">
+    <div class="text-right">
+        <h1 class="text-4xl font-bold text-yellow-500 mb-2">العروض والمقايسات</h1>
+        <p class="text-zinc-500 text-sm">إنشاء وإدارة عروض الأسعار والمقايسات</p>
+    </div>
+    <button class="bg-yellow-500 text-black px-8 py-3 rounded-xl font-bold hover:bg-yellow-400 shadow-[0_0_20px_rgba(250,204,21,0.2)]">
+        <a href="{{ url_for('add_quote') }}" class="bg-yellow-500 text-black px-8 py-3 rounded-xl font-bold hover:bg-yellow-400">
+              + مقاسة جديدة
+        </a>
+    </button>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+    <div class="bg-zinc-900/50 border border-zinc-800 p-6 rounded-3xl text-center">
+        <div class="w-12 h-12 bg-zinc-800 rounded-xl mx-auto mb-4 flex items-center justify-center text-xl">📄</div>
+        <h3 class="text-2xl font-bold text-white">{{ stats.total }}</h3>
+        <p class="text-zinc-500 text-xs mt-1">إجمالي المقايسات</p>
+    </div>
+    </div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    {% for quote in quotes %}
+    <div class="bg-[#0c0c0c] border border-zinc-800 p-6 rounded-[2.5rem] relative group hover:border-yellow-500/30 transition-all">
+        <div class="flex justify-between items-start mb-6">
+            <span class="px-3 py-1 rounded-full text-[10px] font-bold 
+                {% if quote.status == 'معتمدة' %} bg-green-500/10 text-green-500 
+                {% elif quote.status == 'قيد المراجعة' %} bg-orange-500/10 text-orange-500
+                {% else %} bg-blue-500/10 text-blue-500 {% endif %}">
+                {{ quote.status }}
+            </span>
+            <span class="text-[10px] text-zinc-600 font-mono">{{ quote.quote_number }}</span>
+        </div>
+
+        <h3 class="text-xl font-bold text-zinc-100 text-center mb-2">{{ quote.title }}</h3>
+        <p class="text-zinc-500 text-center text-xs mb-6">👤 {{ quote.client_name }}</p>
+        
+        <div class="text-center mb-8">
+            <span class="text-3xl font-black text-white">${{ "{:,.0f}".format(quote.amount) }}</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 pt-6 border-t border-zinc-800/50">
+            <button class="bg-zinc-900 text-zinc-400 p-2 rounded-xl text-[10px] hover:bg-zinc-800">📄 PDF</button>
+            <button class="bg-zinc-900 text-zinc-400 p-2 rounded-xl text-[10px] hover:bg-zinc-800">👁️ عرض</button>
+            {% if quote.status == 'معتمدة' %}
+            <button class="bg-yellow-500 text-black p-2 rounded-xl text-[10px] font-bold">🔄 تحويل</button>
+            {% else %}
+            <button class="bg-zinc-900 text-zinc-400 p-2 rounded-xl text-[10px] hover:bg-zinc-800">✏️ تعديل</button>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

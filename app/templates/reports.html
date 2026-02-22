@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex justify-between items-start mb-10">
+    <div class="flex gap-3">
+        <button class="bg-yellow-500 text-black px-6 py-2.5 rounded-xl font-black text-sm hover:bg-yellow-400 transition shadow-lg shadow-yellow-500/10">إرسال بالبريد</button>
+        <button class="bg-zinc-900 border border-zinc-800 text-white px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-zinc-800 transition">تصدير PDF</button>
+        <button class="bg-zinc-900 border border-zinc-800 text-white px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-zinc-800 transition">تصدير Excel</button>
+    </div>
+    <div class="text-right">
+        <h1 class="text-4xl font-black text-white">التقارير المالية</h1>
+        <p class="text-zinc-500 text-sm mt-2">تحليلات مالية شاملة وتقارير الأداء</p>
+    </div>
+</div>
+
+<div class="bg-[#0c0c0c] border border-zinc-800/50 p-6 rounded-[2rem] mb-10 flex gap-6 justify-end items-center">
+    <div class="text-right">
+        <label class="block text-[10px] text-zinc-500 mb-2 font-bold uppercase tracking-widest">الفترة الزمنية</label>
+        <select class="bg-zinc-900 text-white text-xs p-3 rounded-xl border border-zinc-800 outline-none w-40">
+            <option>هذا العام</option>
+            <option>الربع الحالي</option>
+        </select>
+    </div>
+    <div class="text-right">
+        <label class="block text-[10px] text-zinc-500 mb-2 font-bold uppercase tracking-widest">نوع التقرير</label>
+        <select class="bg-zinc-900 text-white text-xs p-3 rounded-xl border border-zinc-800 outline-none w-40">
+            <option>شامل</option>
+        </select>
+    </div>
+    <div class="text-right">
+        <label class="block text-[10px] text-zinc-500 mb-2 font-bold uppercase tracking-widest">المشروع</label>
+        <select class="bg-zinc-900 text-white text-xs p-3 rounded-xl border border-zinc-800 outline-none w-40">
+            <option>جميع المشاريع</option>
+        </select>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10 text-right">
+    <div class="bg-[#0c0c0c] border border-zinc-800 p-8 rounded-[2.5rem] relative overflow-hidden group">
+        <div class="absolute top-0 right-0 w-24 h-24 bg-green-500/5 blur-3xl"></div>
+        <p class="text-zinc-500 text-[10px] font-black uppercase mb-4 tracking-widest">إجمالي الإيرادات</p>
+        <h3 class="text-3xl font-black text-white mb-4">$485,000</h3>
+        <span class="text-[10px] text-green-500 bg-green-500/10 px-3 py-1 rounded-full font-bold">↑ 24.5%</span>
+    </div>
+    
+    <div class="bg-[#0c0c0c] border border-zinc-800 p-8 rounded-[2.5rem] relative overflow-hidden group">
+        <div class="absolute top-0 right-0 w-24 h-24 bg-red-500/5 blur-3xl"></div>
+        <p class="text-zinc-500 text-[10px] font-black uppercase mb-4 tracking-widest">إجمالي المصروفات</p>
+        <h3 class="text-3xl font-black text-white mb-4">$310,000</h3>
+        <span class="text-[10px] text-green-500 bg-green-500/10 px-3 py-1 rounded-full font-bold">↑ 18.2%</span>
+    </div>
+
+    <div class="bg-[#0c0c0c] border border-zinc-800 p-8 rounded-[2.5rem] relative overflow-hidden group">
+        <div class="absolute top-0 right-0 w-24 h-24 bg-yellow-500/5 blur-3xl"></div>
+        <p class="text-zinc-500 text-[10px] font-black uppercase mb-4 tracking-widest">صافي الربح</p>
+        <h3 class="text-3xl font-black text-white mb-4">$175,000</h3>
+        <span class="text-[10px] text-green-500 bg-green-500/10 px-3 py-1 rounded-full font-bold">↑ 32.8%</span>
+    </div>
+
+    <div class="bg-[#0c0c0c] border border-zinc-800 p-8 rounded-[2.5rem] relative overflow-hidden group">
+        <div class="absolute top-0 right-0 w-24 h-24 bg-blue-500/5 blur-3xl"></div>
+        <p class="text-zinc-500 text-[10px] font-black uppercase mb-4 tracking-widest">هامش الربح</p>
+        <h3 class="text-3xl font-black text-white mb-4">36.1%</h3>
+        <span class="text-[10px] text-green-500 bg-green-500/10 px-3 py-1 rounded-full font-bold">↑ 4.2%</span>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+    <div class="bg-[#0c0c0c] border border-zinc-800 p-8 rounded-[2.5rem] lg:col-span-2">
+        <h3 class="text-lg font-bold text-white mb-8 border-r-4 border-yellow-500 pr-4">الأداء المالي الشهري</h3>
+        <div class="h-[350px]">
+            <canvas id="performanceChart"></canvas>
+        </div>
+    </div>
+    <div class="bg-[#0c0c0c] border border-zinc-800 p-8 rounded-[2.5rem]">
+        <h3 class="text-lg font-bold text-white mb-8 border-r-4 border-yellow-500 pr-4">توزيع المصروفات</h3>
+        <div class="h-[350px]">
+            <canvas id="expensesDonut"></canvas>
+        </div>
+    </div>
+</div> <div class="bg-[#0c0c0c] border border-zinc-800 p-8 rounded-[2.5rem]">
+    <h3 class="text-lg font-bold text-white mb-8 border-r-4 border-yellow-500 pr-4">الأرباح حسب المشروع</h3>
+    
+    <div class="overflow-x-auto">
+        <table class="w-full text-right">
+            <thead>
+                <tr class="text-zinc-500 text-[10px] uppercase tracking-widest border-b border-zinc-800/50">
+                    <th class="pb-4 font-black">المشروع</th>
+                    <th class="pb-4 font-black">الإيرادات</th>
+                    <th class="pb-4 font-black">المصروفات</th>
+                    <th class="pb-4 font-black">صافي الربح</th>
+                    <th class="pb-4 font-black">نسبة الربح</th>
+                </tr>
+            </thead>
+            <tbody class="text-sm">
+                <tr class="border-b border-zinc-800/30 hover:bg-zinc-900/30 transition group">
+                    <td class="py-6 text-white font-bold">تطبيق التجارة الإلكترونية</td>
+                    <td class="py-6 text-green-500 font-mono font-bold">$125,000</td>
+                    <td class="py-6 text-red-400 font-mono font-bold">$78,000</td>
+                    <td class="py-6 text-yellow-500 font-black">$47,000</td>
+                    <td class="py-6">
+                        <span class="bg-yellow-500/10 text-yellow-500 px-3 py-1 rounded-full text-[10px] font-bold">37.6%</span>
+                    </td>
+                </tr>
+                <tr class="border-b border-zinc-800/30 hover:bg-zinc-900/30 transition group">
+                    <td class="py-6 text-white font-bold">موقع شركة استشارية</td>
+                    <td class="py-6 text-green-500 font-mono font-bold">$85,000</td>
+                    <td class="py-6 text-red-400 font-mono font-bold">$52,000</td>
+                    <td class="py-6 text-yellow-500 font-black">$33,000</td>
+                    <td class="py-6">
+                        <span class="bg-yellow-500/10 text-yellow-500 px-3 py-1 rounded-full text-[10px] font-bold">38.8%</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // إعدادات Chart.js كما هي في كودك (تعمل بشكل ممتاز)
+    Chart.defaults.color = '#71717a';
+    Chart.defaults.font.family = 'Noto Kufi Arabic';
+
+    const ctxLine = document.getElementById('performanceChart').getContext('2d');
+    const revGradient = ctxLine.createLinearGradient(0, 0, 0, 400);
+    revGradient.addColorStop(0, 'rgba(34, 197, 94, 0.2)');
+    revGradient.addColorStop(1, 'rgba(34, 197, 94, 0)');
+
+    new Chart(ctxLine, {
+        type: 'line',
+        data: {
+            labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو'],
+            datasets: [
+                { label: 'الإيرادات', data: [80000, 95000, 110000, 125000, 140000, 130000], borderColor: '#22c55e', backgroundColor: revGradient, fill: true, tension: 0.4, borderWidth: 3 },
+                { label: 'المصروفات', data: [50000, 58000, 65000, 72000, 82000, 90000], borderColor: '#ef4444', tension: 0.4, borderWidth: 3 },
+                { label: 'الأرباح', data: [30000, 37000, 45000, 53000, 58000, 40000], borderColor: '#facc15', tension: 0.4, borderWidth: 3 }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top', align: 'end' } },
+            scales: {
+                y: { grid: { color: '#18181b' }, ticks: { callback: v => '$' + v/1000 + 'k' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    const ctxDonut = document.getElementById('expensesDonut').getContext('2d');
+    new Chart(ctxDonut, {
+        type: 'doughnut',
+        data: {
+            labels: ['مواد بناء', 'عمالة', 'تسويق', 'أخرى'],
+            datasets: [{
+                data: [45, 30, 15, 10],
+                backgroundColor: ['#facc15', '#22c55e', '#3b82f6', '#ef4444'],
+                borderWidth: 0,
+                hoverOffset: 20
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '80%',
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+</script>
+{% endblock %}

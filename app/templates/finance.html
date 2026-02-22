@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto text-right" dir="rtl">
+    
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-6">
+        <div>
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-2 h-8 bg-yellow-500 rounded-full"></div>
+                <h2 class="text-4xl font-black text-white tracking-tighter">الإدارة المالية</h2>
+            </div>
+            <p class="text-zinc-500 text-sm font-medium mr-5">تحليل التدفقات النقدية، المصروفات، وصافي أرباح مشاريع بناء بلس</p>
+        </div>
+        
+        <div class="flex gap-4">
+                    <button onclick="openModal('مصروف')" class="group flex items-center gap-3 bg-zinc-900/80 text-zinc-400 px-6 py-4 rounded-2xl font-bold border border-zinc-800 hover:border-red-500/50 hover:text-red-500 transition-all duration-300">
+                        <span>إضافة مصروف</span>
+                        <span class="text-xl group-hover:rotate-90 transition-transform">💸</span>
+                    </button>
+                    <button onclick="openModal('إيراد')" class="group flex items-center gap-3 bg-yellow-500 text-black px-8 py-4 rounded-2xl font-black hover:scale-105 transition-all duration-300 shadow-[0_20px_40px_rgba(250,204,21,0.15)]">
+                        <span>إضافة إيراد</span>
+                        <span class="text-xl group-hover:bounce">💰</span>
+                    </button>
+                </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        
+        <div class="bg-zinc-900/40 border border-zinc-800/50 p-8 rounded-[2.5rem] backdrop-blur-xl hover:border-yellow-500/30 transition-colors group">
+            <div class="flex justify-between items-start mb-6">
+                <div class="w-12 h-12 bg-yellow-500/10 rounded-2xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">💵</div>
+                <span class="text-[10px] bg-green-500/10 text-green-500 px-3 py-1 rounded-full font-black">24% ↑</span>
+            </div>
+            <p class="text-zinc-500 text-xs font-black uppercase tracking-widest mb-2">إجمالي التحصيلات</p>
+            <h3 class="text-3xl font-black text-white">${{ "{:,.0f}".format(income) }}</h3>
+        </div>
+
+        <div class="bg-zinc-900/40 border border-zinc-800/50 p-8 rounded-[2.5rem] backdrop-blur-xl">
+            <div class="flex justify-between items-start mb-6">
+                <div class="w-12 h-12 bg-red-500/10 rounded-2xl flex items-center justify-center text-2xl">📉</div>
+                <span class="text-[10px] bg-red-500/10 text-red-500 px-3 py-1 rounded-full font-black">12% ↑</span>
+            </div>
+            <p class="text-zinc-500 text-xs font-black uppercase tracking-widest mb-2">إجمالي المصروفات</p>
+            <h3 class="text-3xl font-black text-white">${{ "{:,.0f}".format(expense) }}</h3>
+        </div>
+
+        <div class="relative bg-zinc-900/60 border border-yellow-500/20 p-8 rounded-[2.5rem] shadow-[0_30px_60px_rgba(0,0,0,0.5)] overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-yellow-500"></div>
+            <div class="flex justify-between items-start mb-6">
+                <div class="w-12 h-12 bg-yellow-500 rounded-2xl flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(250,204,21,0.3)]">🏆</div>
+            </div>
+            <p class="text-yellow-500/70 text-xs font-black uppercase tracking-widest mb-2">صافي الربح الفعلي</p>
+            <h3 class="text-3xl font-black text-yellow-500">${{ "{:,.0f}".format(profit) }}</h3>
+        </div>
+
+        <div class="bg-zinc-900/40 border border-zinc-800/50 p-8 rounded-[2.5rem] backdrop-blur-xl">
+            <div class="flex justify-between items-start mb-6">
+                <div class="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center text-2xl text-blue-400">📊</div>
+            </div>
+            <p class="text-zinc-500 text-xs font-black uppercase tracking-widest mb-2">هامش الربح %</p>
+            <h3 class="text-3xl font-black text-white">{{ margin }}%</h3>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+        
+        <div class="lg:col-span-2 bg-zinc-900/30 border border-zinc-800/50 rounded-[3rem] overflow-hidden backdrop-blur-md">
+            <div class="p-8 border-b border-zinc-800/50 flex justify-between items-center">
+                <h4 class="font-black text-xl text-white">آخر الحركات المالية</h4>
+                <div class="flex gap-2">
+                    <button class="p-2 hover:bg-zinc-800 rounded-lg transition"><span class="text-xl">📅</span></button>
+                    <button class="p-2 hover:bg-zinc-800 rounded-lg transition"><span class="text-xl">📥</span></button>
+                </div>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-right">
+                    <thead class="bg-zinc-900/80 text-zinc-500 text-[10px] uppercase tracking-[0.2em] font-black">
+                        <tr>
+                            <th class="px-8 py-5">العملية / البيان</th>
+                            <th class="px-8 py-5">المشروع المرتبط</th>
+                            <th class="px-8 py-5">التاريخ</th>
+                            <th class="px-8 py-5 text-left">القيمة</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-800/30">
+                        {% for t in transactions %}
+                        <tr class="hover:bg-zinc-800/20 transition-all cursor-pointer group">
+                            <td class="px-8 py-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold {{ 'bg-green-500/10 text-green-500' if t.type == 'إيراد' else 'bg-red-500/10 text-red-500' }}">
+                                        {{ '📥' if t.type == 'إيراد' else '📤' }}
+                                    </div>
+                                    <span class="font-bold text-zinc-200">{{ t.description }}</span>
+                                </div>
+                            </td>
+                            <td class="px-8 py-6">
+                                <span class="text-xs font-bold text-zinc-500 bg-zinc-800/50 px-3 py-1 rounded-full">
+                                    {{ t.project.title if t.project else 'مصاريف مكتب' }}
+                                </span>
+                            </td>
+                            <td class="px-8 py-6 text-zinc-500 text-xs font-medium">{{ t.date.strftime('%d/%m/%Y') }}</td>
+                            <td class="px-8 py-6 text-left">
+                                <span class="font-black text-lg {{ 'text-green-500' if t.type == 'إيراد' else 'text-red-500' }}">
+                                    {{ '+' if t.type == 'إيراد' else '-' }} ${{ "{:,.0f}".format(t.amount) }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="space-y-6">
+            <div class="bg-zinc-900/30 border border-zinc-800/50 p-8 rounded-[3rem]">
+                <h5 class="font-black text-white mb-6">تحليل النفقات</h5>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-2 text-zinc-400">
+                            <span>أدوات ومواد بناء</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-yellow-500 shadow-[0_0_10px_#facc15]" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-2 text-zinc-400">
+                            <span>أجور صناعية</span>
+                            <span>25%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-blue-500" style="width: 25%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-2 text-zinc-400">
+                            <span>نثريات وإيجارات</span>
+                            <span>10%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-zinc-600" style="width: 10%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-red-500/5 border border-red-500/20 p-6 rounded-[2.5rem] flex items-center gap-5">
+                <div class="text-3xl">🔔</div>
+                <div>
+                    <h6 class="text-red-500 font-black text-sm">مدفوعات تستحق قريباً</h6>
+                    <p class="text-zinc-500 text-[10px] font-bold">هناك 3 عروض أسعار تحتاج للمراجعة المالية</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="transactionModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
+        
+        <div class="bg-[#0a0a0a] border border-zinc-800/80 rounded-[2rem] w-full max-w-lg p-8 relative shadow-2xl transform scale-95 transition-transform duration-300" id="modalContent">
+            
+            <button onclick="closeModal()" class="absolute top-6 left-6 w-8 h-8 bg-zinc-900 rounded-xl flex items-center justify-center text-zinc-500 hover:text-white hover:bg-zinc-800 transition">✕</button>
+            
+            <h3 id="modalTitle" class="text-xl font-black text-white mb-8 text-center">إضافة إيراد جديد</h3>
+            
+            <form action="{{ url_for('add_transaction') }}" method="POST">
+                <input type="hidden" name="type" id="transType" value="إيراد">
+
+                <div class="flex gap-3 mb-6 bg-zinc-900/50 p-1.5 rounded-2xl border border-zinc-800/50">
+                    <button type="button" id="btnIncome" onclick="setType('إيراد')" class="flex-1 py-3 rounded-xl border border-yellow-500/30 bg-yellow-500/10 text-yellow-500 font-bold flex items-center justify-center gap-2 transition-all">
+                        💰 إيراد
+                    </button>
+                    <button type="button" id="btnExpense" onclick="setType('مصروف')" class="flex-1 py-3 rounded-xl text-zinc-500 font-bold flex items-center justify-center gap-2 hover:bg-zinc-800 transition-all">
+                        💸 مصروف
+                    </button>
+                </div>
+
+                <div class="mb-5">
+                    <label class="block text-[11px] font-black text-zinc-400 mb-2">المبلغ ($)</label>
+                    <input type="number" name="amount" required step="0.01" placeholder="0.00" class="w-full bg-[#111] border border-zinc-800 rounded-xl px-4 py-3.5 text-white font-bold focus:outline-none focus:border-yellow-500 transition-colors">
+                </div>
+
+                <div class="mb-5">
+                    <label class="block text-[11px] font-black text-zinc-400 mb-2">العنوان</label>
+                    <input type="text" name="description" required placeholder="مثال: دفعة من العميل" class="w-full bg-[#111] border border-zinc-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-yellow-500 transition-colors">
+                </div>
+
+                <div class="mb-5">
+                    <label class="block text-[11px] font-black text-zinc-400 mb-2">المشروع</label>
+                    <div class="relative">
+                        <select name="project_id" class="w-full bg-[#111] border border-zinc-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-yellow-500 transition-colors appearance-none cursor-pointer">
+                            <option value="">اختر المشروع (اختياري - مصاريف عامة)</option>
+                            {% for p in projects %}
+                            <option value="{{ p.id }}">{{ p.title }}</option>
+                            {% endfor %}
+                        </select>
+                        <div class="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-500">▼</div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-[11px] font-black text-zinc-400 mb-2">التاريخ</label>
+                    <input type="date" id="currentDate" class="w-full bg-[#111] border border-zinc-800 rounded-xl px-4 py-3.5 text-zinc-400 focus:outline-none focus:border-yellow-500 transition-colors text-right" style="color-scheme: dark;">
+                </div>
+
+                <div class="flex gap-3 pt-4 border-t border-zinc-800/50">
+                    <button type="button" onclick="closeModal()" class="px-6 py-4 rounded-xl bg-zinc-900 text-white font-bold hover:bg-zinc-800 transition-colors text-sm">إلغاء</button>
+                    <button type="submit" class="flex-1 py-4 rounded-xl bg-yellow-500 text-black font-black hover:bg-yellow-400 transition-colors shadow-[0_0_15px_rgba(250,204,21,0.15)] text-sm">
+                        ✓ حفظ العملية
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('transactionModal');
+        const modalContent = document.getElementById('modalContent');
+        
+        // تعيين تاريخ اليوم تلقائياً
+        document.getElementById('currentDate').valueAsDate = new Date();
+
+        function openModal(type) {
+            modal.classList.remove('hidden');
+            // تأخير بسيط لتفعيل الأنيميشن
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+            }, 10);
+            setType(type);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300); // نفس مدة الـ transition في Tailwind
+        }
+
+        function setType(type) {
+            document.getElementById('transType').value = type;
+            document.getElementById('modalTitle').innerText = type === 'إيراد' ? 'إضافة إيراد جديد' : 'إضافة مصروف جديد';
+            
+            const btnIncome = document.getElementById('btnIncome');
+            const btnExpense = document.getElementById('btnExpense');
+
+            if (type === 'إيراد') {
+                // ستايل الإيراد (مفعل)
+                btnIncome.className = "flex-1 py-3 rounded-xl border border-yellow-500/30 bg-yellow-500/10 text-yellow-500 font-bold flex items-center justify-center gap-2 transition-all shadow-[0_0_10px_rgba(250,204,21,0.1)]";
+                // ستايل المصروف (غير مفعل)
+                btnExpense.className = "flex-1 py-3 rounded-xl text-zinc-500 font-bold flex items-center justify-center gap-2 hover:bg-zinc-800 transition-all border border-transparent";
+            } else {
+                // ستايل المصروف (مفعل - باللون الأحمر)
+                btnExpense.className = "flex-1 py-3 rounded-xl border border-red-500/30 bg-red-500/10 text-red-500 font-bold flex items-center justify-center gap-2 transition-all shadow-[0_0_10px_rgba(239,68,68,0.1)]";
+                // ستايل الإيراد (غير مفعل)
+                btnIncome.className = "flex-1 py-3 rounded-xl text-zinc-500 font-bold flex items-center justify-center gap-2 hover:bg-zinc-800 transition-all border border-transparent";
+            }
+        }
+    </script>
+{% endblock %}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بناء بلس | إدارة المشاريع الاحترافية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;700&display=swap');
+        
+        body { 
+            background-color: #050505; 
+            color: #e5e7eb; 
+            font-family: 'Noto Kufi Arabic', sans-serif; 
+        }
+        
+        /* تجميل شريط التمرير */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #1f1f23; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #facc15; }
+
+        .sidebar-item-active { 
+            background: linear-gradient(90deg, rgba(250,204,21,0.1) 0%, rgba(250,204,21,0) 100%); 
+            border-right: 4px solid #facc15; 
+            color: white !important;
+        }
+        
+        .glass-card { 
+            background: rgba(12, 12, 12, 0.95); 
+            border-left: 1px solid rgba(255, 255, 255, 0.05); 
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <main class="flex-1 overflow-y-auto p-8 lg:p-12">
+        {% block content %}{% endblock %}
+    </main>
+
+    <aside class="w-72 glass-card flex flex-col p-6 shadow-2xl z-50">
+        <div class="mb-10 text-center">
+            <div class="w-20 h-20 bg-zinc-900 border border-zinc-800 rounded-[1.5rem] mx-auto mb-4 flex items-center justify-center shadow-inner">
+                <span class="text-3xl">🏗️</span>
+            </div>
+            <h1 class="text-2xl font-black text-yellow-500 tracking-tighter">بناء بلس</h1>
+            <p class="text-[9px] text-zinc-500 uppercase tracking-[0.3em] mt-1 font-bold">Construction Pro</p>
+            <div class="mt-3">
+                <span class="text-[9px] bg-yellow-500/10 text-yellow-500 border border-yellow-500/20 px-3 py-1 rounded-full font-bold uppercase tracking-widest">
+                    النسخة الاحترافية
+                </span>
+            </div>
+        </div>
+
+        <nav class="flex-1 space-y-1 overflow-y-auto">
+            <p class="text-[10px] text-zinc-600 mb-4 px-4 uppercase tracking-[0.2em] font-black">القائمة الرئيسية</p>
+            
+            <a href="{{ url_for('index') }}" class="flex items-center justify-between px-4 py-3.5 rounded-xl transition-all duration-300 {% if request.endpoint == 'index' %} sidebar-item-active {% else %} text-zinc-500 hover:bg-zinc-900/50 hover:text-zinc-300 {% endif %}">
+                <span class="text-sm font-bold">لوحة التحكم</span>
+                <span class="text-lg">📊</span>
+            </a>
+
+            <a href="{{ url_for('projects_list') }}" class="flex items-center justify-between px-4 py-3.5 rounded-xl transition-all duration-300 {% if request.endpoint == 'projects_list' %} sidebar-item-active {% else %} text-zinc-500 hover:bg-zinc-900/50 hover:text-zinc-300 {% endif %}">
+                <span class="text-sm font-bold">المشاريع الجارية</span>
+                <span class="text-lg">🏗️</span>
+            </a>
+
+            <a href="{{ url_for('finance_overview') }}" class="flex items-center justify-between px-4 py-3.5 rounded-xl transition-all duration-300 {% if request.endpoint == 'finance_overview' %} sidebar-item-active {% else %} text-zinc-500 hover:bg-zinc-900/50 hover:text-zinc-300 {% endif %}">
+                <span class="text-sm font-bold">المالية والمصروفات</span>
+                <span class="text-lg">💰</span>
+            </a>
+
+            <a href="{{ url_for('quotes_list') }}" class="flex items-center justify-between px-4 py-3.5 rounded-xl transition-all duration-300 {% if request.endpoint == 'quotes_list' %} sidebar-item-active {% else %} text-zinc-500 hover:bg-zinc-900/50 hover:text-zinc-300 {% endif %}">
+                <span class="text-sm font-bold">العروض والمقايسات</span>
+                <div class="flex items-center gap-2">
+                    <span class="text-[10px] bg-red-500 text-white px-1.5 py-0.5 rounded-full font-bold">3</span>
+                    <span class="text-lg">📄</span>
+                </div>
+            </a>
+
+
+            <div class="my-6 border-t border-zinc-800/50 mx-4"></div>
+            <p class="text-[10px] text-zinc-600 mb-4 px-4 uppercase tracking-[0.2em] font-black">النظام</p>
+
+            <a href="{{ url_for('settings') }}" 
+               class="flex items-center justify-between px-4 py-3.5 rounded-xl transition-all duration-300 {% if request.endpoint == 'settings' %} sidebar-item-active {% else %} text-zinc-500 hover:bg-zinc-900/50 hover:text-zinc-300 {% endif %}">
+                <span class="text-sm font-bold">الإعدادات</span>
+                <span class="text-lg">⚙️</span>
+            </a>
+
+            <div class="my-8 border-t border-zinc-800/50 mx-4"></div>
+
+            <p class="text-[10px] text-zinc-600 mb-4 px-4 uppercase tracking-[0.2em] font-black">الأطراف والشركاء</p>
+
+            <a href="{{ url_for('clients_list') }}" class="flex items-center justify-between px-4 py-3.5 rounded-xl transition-all duration-300 {% if request.endpoint == 'clients_list' %} sidebar-item-active {% else %} text-zinc-500 hover:bg-zinc-900/50 hover:text-zinc-300 {% endif %}">
+                <span class="text-sm font-bold">العملاء</span>
+                <span class="text-lg">👥</span>
+            </a>
+
+            <a href="{{ url_for('suppliers_list') }}" class="flex items-center justify-between px-4 py-3.5 rounded-xl transition-all duration-300 {% if request.endpoint == 'suppliers_list' %} sidebar-item-active {% else %} text-zinc-500 hover:bg-zinc-900/50 hover:text-zinc-300 {% endif %}">
+                <span class="text-sm font-bold">الموردون</span>
+                <span class="text-lg">📦</span>
+            </a>
+
+            <a href="{{ url_for('workshops_list') }}" 
+            class="flex items-center justify-between px-4 py-3.5 rounded-xl transition-all duration-300 {% if request.endpoint == 'workshops_list' %} sidebar-item-active {% else %} text-zinc-500 hover:bg-zinc-900/50 hover:text-zinc-300 {% endif %}">
+                <span class="text-sm font-bold">الصناعية والورش</span>
+                <span class="text-lg">🔧</span>
+            </a>
+
+            <a href="{{ url_for('financial_reports') }}" 
+            class="flex items-center justify-between px-4 py-3.5 rounded-xl transition-all duration-300 {% if request.endpoint == 'financial_reports' %} sidebar-item-active {% else %} text-zinc-500 hover:bg-zinc-900/50 {% endif %}">
+                <span class="text-sm font-bold">التقارير</span>
+                <span class="text-lg">📈</span>
+</a>
+        </nav>
+
+        <div class="mt-auto pt-6 border-t border-zinc-800/50">
+            <div class="bg-zinc-900/80 p-4 rounded-2xl border border-zinc-800 flex items-center gap-3 group cursor-pointer hover:border-yellow-500/30 transition-all">
+                <div class="w-10 h-10 bg-yellow-500 rounded-xl flex items-center justify-center font-black text-black shadow-[0_0_15px_rgba(250,204,21,0.2)]">
+                    م.أ
+                </div>
+                <div class="flex-1">
+                    <p class="text-[11px] font-black text-white">المهندس المسؤول</p>
+                    <p class="text-[9px] text-zinc-500 uppercase tracking-tighter">مدير المشاريع</p>
+                </div>
+                <button class="text-zinc-600 group-hover:text-yellow-500 transition">⋮</button>
+            </div>
+        </div>
+    </aside>
+
+</body>
+</html>

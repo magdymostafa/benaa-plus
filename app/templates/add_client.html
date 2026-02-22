@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="flex items-center mb-8">
+        <a href="{{ url_for('clients_list') }}" class="ml-4 text-gray-400 hover:text-white">→ رجوع</a>
+        <h1 class="text-2xl font-bold text-yellow-500">إضافة عميل جديد</h1>
+    </div>
+
+    <form method="POST" class="bg-zinc-900 p-8 rounded-2xl border border-gray-800 space-y-6">
+        <div>
+            <label class="block text-sm text-gray-400 mb-2">اسم العميل بالكامل</label>
+            <input type="text" name="name" required class="w-full bg-zinc-800 border border-gray-700 rounded-lg p-3 text-white focus:border-yellow-500 outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm text-gray-400 mb-2">اسم الشركة</label>
+                <input type="text" name="company" class="w-full bg-zinc-800 border border-gray-700 rounded-lg p-3 text-white focus:border-yellow-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-sm text-gray-400 mb-2">إجمالي الإيرادات الأولية</label>
+                <input type="number" name="revenue" placeholder="0.00" class="w-full bg-zinc-800 border border-gray-700 rounded-lg p-3 text-white focus:border-yellow-500 outline-none">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm text-gray-400 mb-2">البريد الإلكتروني</label>
+                <input type="email" name="email" class="w-full bg-zinc-800 border border-gray-700 rounded-lg p-3 text-white focus:border-yellow-500 outline-none">
+            </div>
+            <div>
+                <label class="block text-sm text-gray-400 mb-2">رقم الهاتف</label>
+                <input type="text" name="phone" class="w-full bg-zinc-800 border border-gray-700 rounded-lg p-3 text-white focus:border-yellow-500 outline-none">
+            </div>
+        </div>
+
+        <button type="submit" class="w-full bg-yellow-500 text-black font-bold py-4 rounded-xl hover:bg-yellow-400 transition">
+            حفظ بيانات العميل
+        </button>
+    </form>
+</div>
+{% endblock %}

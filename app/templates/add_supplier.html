@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="mb-12 text-right">
+        <h1 class="text-4xl font-black text-white mb-3">إضافة مورد جديد</h1>
+        <p class="text-zinc-500 font-medium">قم بتوسيع قاعدة بيانات شركاء التوريد الخاص بك</p>
+    </div>
+
+    <form method="POST" class="bg-[#0c0c0c] border border-zinc-800 p-10 rounded-[3rem] shadow-2xl space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-3">
+                <label class="block text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] mr-4">اسم الشركة / المورد</label>
+                <input type="text" name="name" placeholder="شركة التوريدات العالمية" required
+                    class="w-full bg-zinc-900/50 border border-zinc-800 rounded-2xl p-5 text-white focus:border-yellow-500/50 outline-none transition-all placeholder:text-zinc-700">
+            </div>
+
+            <div class="space-y-3">
+                <label class="block text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] mr-4">التصنيف الرئيسي</label>
+                <select name="category" class="w-full bg-zinc-900/50 border border-zinc-800 rounded-2xl p-5 text-zinc-400 focus:border-yellow-500/50 outline-none transition-all appearance-none">
+                    <option value="أدوات صحية">أدوات صحية</option>
+                    <option value="أدوات كهربائية">أدوات كهربائية</option>
+                    <option value="مواد بناء">مواد بناء</option>
+                    <option value="دهانات">دهانات</option>
+                    <option value="أخشاب">أخشاب</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-3">
+                <label class="block text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] mr-4">البريد الإلكتروني</label>
+                <input type="email" name="email" placeholder="example@company.com"
+                    class="w-full bg-zinc-900/50 border border-zinc-800 rounded-2xl p-5 text-white focus:border-yellow-500/50 outline-none transition-all placeholder:text-zinc-700">
+            </div>
+
+            <div class="space-y-3">
+                <label class="block text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] mr-4">رقم الجوال</label>
+                <input type="text" name="phone" placeholder="+966 5x xxx xxxx"
+                    class="w-full bg-zinc-900/50 border border-zinc-800 rounded-2xl p-5 text-white focus:border-yellow-500/50 outline-none transition-all placeholder:text-zinc-700">
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <label class="block text-[10px] font-black text-zinc-500 uppercase tracking-[0.2em] mr-4">تخصصات دقيقة (افصل بينها بفاصلة)</label>
+            <input type="text" name="tags" placeholder="مثلاً: نحاس، كابلات ضغط عالي، مفاتيح"
+                class="w-full bg-zinc-900/50 border border-zinc-800 rounded-2xl p-5 text-white focus:border-yellow-500/50 outline-none transition-all placeholder:text-zinc-700">
+        </div>
+
+        <div class="pt-6 flex items-center gap-4">
+            <button type="submit" class="flex-1 bg-yellow-500 text-black font-black py-5 rounded-2xl hover:bg-yellow-400 transition-all shadow-[0_10px_30px_rgba(250,204,21,0.2)] active:scale-[0.98]">
+                حفظ بيانات المورد
+            </button>
+            <a href="{{ url_for('suppliers_list') }}" class="px-8 py-5 border border-zinc-800 text-zinc-500 rounded-2xl hover:bg-zinc-900 transition-all font-bold">
+                إلغاء
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

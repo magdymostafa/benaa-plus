@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">قائمة العملاء</h1>
+    <div class="flex gap-2">
+        <button class="bg-zinc-800 text-white px-4 py-2 rounded-lg border border-gray-700 hover:bg-zinc-700">تصدير Excel</button>
+        
+        <a href="{{ url_for('add_client') }}" class="bg-yellow-500 text-black px-4 py-2 rounded-lg font-bold hover:bg-yellow-400 transition inline-block text-center">
+            + إضافة عميل
+        </a>
+    </div>
+</div>
+
+<div class="bg-zinc-900 border border-gray-800 rounded-xl overflow-hidden">
+    <table class="w-full text-right">
+        <thead class="bg-zinc-800 text-gray-400 text-sm">
+            <tr>
+                <th class="p-4">العميل</th>
+                <th class="p-4">الشركة</th>
+                <th class="p-4">إجمالي الإيرادات</th>
+                <th class="p-4">الحالة</th>
+                <th class="p-4">الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-800">
+            {% for client in clients %}
+            <tr class="hover:bg-zinc-800/50 transition">
+                <td class="p-4">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-zinc-700 rounded-full ml-3 flex items-center justify-center text-xs text-white">
+                            {{ client.name[0] }}
+                        </div>
+                        <div>
+                            <p class="font-bold text-white">{{ client.name }}</p>
+                            <p class="text-xs text-gray-500">{{ client.email }}</p>
+                        </div>
+                    </div>
+                </td>
+                <td class="p-4 text-gray-300">{{ client.company }}</td>
+                <td class="p-4 font-mono text-yellow-500">${{ "{:,.2f}".format(client.total_revenue) }}</td>
+                <td class="p-4">
+                    <span class="px-3 py-1 rounded-full text-xs {% if client.status == 'نشط' %} bg-green-900/30 text-green-400 {% else %} bg-red-900/30 text-red-400 {% endif %}">
+                        {{ client.status }}
+                    </span>
+                </td>
+                <td class="p-4">
+                    <button class="text-gray-400 hover:text-white ml-2">👁️</button>
+                    <button class="text-gray-400 hover:text-yellow-500">✏️</button>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="p-10 text-center text-gray-500">لا يوجد عملاء مضافين حالياً.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

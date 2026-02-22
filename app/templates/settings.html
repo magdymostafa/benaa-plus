@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form action="{{ url_for('update_settings') }}" method="POST" class="max-w-6xl mx-auto pb-12">
+    
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+        <div>
+            <h1 class="text-3xl font-black text-white mb-2 tracking-tight">الإعدادات</h1>
+            <p class="text-zinc-400 font-medium text-sm">إدارة إعدادات النظام والصلاحيات</p>
+        </div>
+        <button type="submit" class="bg-yellow-500 text-black px-8 py-3.5 rounded-2xl font-black hover:bg-yellow-400 hover:scale-105 transition-all duration-300 shadow-[0_0_20px_rgba(250,204,21,0.2)] flex items-center gap-2">
+            ✓ حفظ التغييرات
+        </button>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-8 bg-[#111] p-2 rounded-[2rem] border border-zinc-800/80 shadow-lg">
+        <button type="button" onclick="switchTab('general')" id="btn-general" class="tab-btn flex-1 py-3 px-6 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all bg-yellow-500/10 text-yellow-500 border border-yellow-500/30">⚙️ إعدادات عامة</button>
+        <button type="button" onclick="switchTab('permissions')" id="btn-permissions" class="tab-btn flex-1 py-3 px-6 rounded-2xl text-zinc-500 font-bold flex items-center justify-center gap-2 hover:bg-zinc-800 transition-all border border-transparent">🔐 الصلاحيات</button>
+        <button type="button" onclick="switchTab('notifications')" id="btn-notifications" class="tab-btn flex-1 py-3 px-6 rounded-2xl text-zinc-500 font-bold flex items-center justify-center gap-2 hover:bg-zinc-800 transition-all border border-transparent">🔔 الإشعارات</button>
+        <button type="button" onclick="switchTab('security')" id="btn-security" class="tab-btn flex-1 py-3 px-6 rounded-2xl text-zinc-500 font-bold flex items-center justify-center gap-2 hover:bg-zinc-800 transition-all border border-transparent">🛡️ الأمان</button>
+        <button type="button" onclick="switchTab('backup')" id="btn-backup" class="tab-btn flex-1 py-3 px-6 rounded-2xl text-zinc-500 font-bold flex items-center justify-center gap-2 hover:bg-zinc-800 transition-all border border-transparent">💾 النسخ الاحتياطي</button>
+    </div>
+
+    <div id="tab-general" class="tab-content space-y-8">
+        <div class="bg-[#0a0a0a] border border-zinc-800/80 rounded-[2rem] p-8 shadow-2xl">
+            <h3 class="text-lg font-black text-yellow-500 mb-6 border-r-4 border-yellow-500 pr-3">معلومات الشركة</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-[11px] font-black text-zinc-400 mb-2">اسم الشركة</label>
+                    <input type="text" name="company_name" value="{{ config.company_name }}" class="w-full bg-[#111] border border-zinc-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-yellow-500 transition-colors">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-black text-zinc-400 mb-2">البريد الإلكتروني</label>
+                    <input type="email" name="company_email" value="{{ config.company_email }}" class="w-full bg-[#111] border border-zinc-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-yellow-500 transition-colors text-right" dir="ltr">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-black text-zinc-400 mb-2">رقم الهاتف</label>
+                    <input type="text" name="company_phone" value="{{ config.company_phone }}" class="w-full bg-[#111] border border-zinc-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-yellow-500 transition-colors text-right" dir="ltr">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-black text-zinc-400 mb-2">العنوان</label>
+                    <input type="text" name="address" value="{{ config.address }}" class="w-full bg-[#111] border border-zinc-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-yellow-500 transition-colors">
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-[#0a0a0a] border border-zinc-800/80 rounded-[2rem] p-8 shadow-2xl">
+            <h3 class="text-lg font-black text-yellow-500 mb-6 border-r-4 border-yellow-500 pr-3">الإعدادات الافتراضية</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="block text-[11px] font-black text-zinc-400 mb-2">العملة الافتراضية</label>
+                    <select name="currency" class="w-full bg-[#111] border border-zinc-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-yellow-500 transition-colors appearance-none">
+                        <option value="SAR" {% if config.currency == 'SAR' %}selected{% endif %}>ريال سعودي (SAR)</option>
+                        <option value="USD" {% if config.currency == 'USD' %}selected{% endif %}>دولار أمريكي (USD)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-black text-zinc-400 mb-2">نسبة الضريبة (%)</label>
+                    <input type="number" name="tax_rate" value="{{ config.tax_rate }}" class="w-full bg-[#111] border border-zinc-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-yellow-500 transition-colors">
+                </div>
+            </div>
+            <div class="flex items-center justify-between p-4 bg-[#111] rounded-2xl border border-zinc-800/50">
+                <div>
+                    <h4 class="text-white font-bold mb-1">تفعيل الضريبة تلقائياً</h4>
+                    <p class="text-zinc-500 text-xs">إضافة الضريبة على جميع المقايسات والفواتير</p>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" name="auto_tax" class="sr-only peer" {% if config.auto_tax %}checked{% endif %}>
+                    <div class="w-14 h-7 bg-zinc-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-yellow-500"></div>
+                </label>
+            </div>
+        </div>
+    </div>
+<div id="tab-permissions" class="tab-content hidden space-y-8">
+    <div class="bg-[#0a0a0a] border border-zinc-800/80 rounded-[2rem] p-8 shadow-2xl">
+        <h3 class="text-lg font-black text-yellow-500 mb-6 border-r-4 border-yellow-500 pr-3">مصفوفة صلاحيات الأدوار</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-center">
+                <thead>
+                    <tr class="text-zinc-500 text-sm border-b border-zinc-800/80">
+                        <th class="pb-4 text-right font-bold">الدور</th>
+                        <th class="pb-4 font-bold">المشاريع</th>
+                        <th class="pb-4 font-bold">المالية</th>
+                        <th class="pb-4 font-bold">المقايسات</th>
+                        <th class="pb-4 font-bold">الإعدادات</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm">
+                    <tr class="border-b border-zinc-800/50">
+                        <td class="py-4 text-right font-bold text-yellow-500">مسؤول</td>
+                        <td class="py-4 text-green-500">كاملة</td>
+                        <td class="py-4 text-green-500">كاملة</td>
+                        <td class="py-4 text-green-500">كاملة</td>
+                        <td class="py-4 text-green-500">✓</td>
+                    </tr>
+                    <tr class="border-b border-zinc-800/50">
+                        <td class="py-4 text-right font-bold text-blue-500">مدير مشاريع</td>
+                        <td class="py-4 text-green-500">تعديل</td>
+                        <td class="py-4 text-zinc-600">عرض فقط</td>
+                        <td class="py-4 text-green-500">تعديل</td>
+                        <td class="py-4 text-zinc-700">✕</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="bg-[#0a0a0a] border border-zinc-800/80 rounded-[2rem] p-8 shadow-2xl">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-lg font-black text-yellow-500 border-r-4 border-yellow-500 pr-3">المستخدمون النشطون</h3>
+            <button type="button" class="text-xs bg-zinc-900 text-zinc-400 px-4 py-2 rounded-xl border border-zinc-800 hover:text-white transition">+ إضافة مستخدم</button>
+        </div>
+        
+        <div class="grid grid-cols-1 gap-4">
+            {% for user in users %}
+            <div class="flex items-center justify-between p-5 bg-[#111] rounded-[1.5rem] border border-zinc-800/50 group hover:border-yellow-500/30 transition-all">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-{{ user.get_badge_color() }}-500/10 text-{{ user.get_badge_color() }}-500 flex items-center justify-center font-black text-lg">
+                        {{ user.full_name[:1] }}
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold">{{ user.full_name }}</h4>
+                        <p class="text-zinc-500 text-[10px] tracking-wider uppercase">{{ user.email }}</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <form action="{{ url_for('update_user_role', user_id=user.id) }}" method="POST" class="flex items-center gap-2">
+                        <select name="role" onchange="this.form.submit()" class="bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-yellow-500">
+                            <option value="مسؤول" {% if user.role == 'مسؤول' %}selected{% endif %}>مسؤول</option>
+                            <option value="مدير مشاريع" {% if user.role == 'مدير مشاريع' %}selected{% endif %}>مدير مشاريع</option>
+                            <option value="محاسب" {% if user.role == 'محاسب' %}selected{% endif %}>محاسب</option>
+                            <option value="مشاهد" {% if user.role == 'مشاهد' %}selected{% endif %}>مشاهد</option>
+                        </select>
+                    </form>
+                    
+                    <button type="button" class="text-zinc-600 hover:text-red-500 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-10 border-2 border-dashed border-zinc-800 rounded-3xl">
+                <p class="text-zinc-600 font-bold">لا يوجد مستخدمين مضافين حالياً</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+    // كود الـ switchTab يبقى كما هو لضمان سلاسة التنقل
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+        document.getElementById('tab-' + tabId).classList.remove('hidden');
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.className = "tab-btn flex-1 py-3 px-6 rounded-2xl text-zinc-500 font-bold flex items-center justify-center gap-2 hover:bg-zinc-800 transition-all border border-transparent";
+        });
+        const activeBtn = document.getElementById('btn-' + tabId);
+        activeBtn.className = "tab-btn flex-1 py-3 px-6 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all bg-yellow-500/10 text-yellow-500 border border-yellow-500/30";
+    }
+</script>
+{% endblock %}
